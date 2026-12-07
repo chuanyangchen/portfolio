@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChuanYang Chen — EAP II Portfolio</title>
+<meta name="description" content="A semester of reading and writing in EAP II: Academic Writing in the United States.">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600;8..60,700&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --paper:#07130E;
+  --paper-2:rgba(15,42,32,.62);
+  --ink:#E9F1EB;
+  --ink-soft:#A6BCAE;
+  --muted:#8BA694;
+  --indigo:#5FE3AE;
+  --indigo-deep:#CFECDA;
+  --amber:#4FDCA6;
+  --amber-soft:#9EEBC6;
+  --rule:rgba(112,214,170,.16);
+  --glass-line:rgba(112,224,176,.18);
+  --serif:'Source Serif 4','Noto Serif SC',Georgia,'Times New Roman',serif;
+  --sans:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;}
+a{color:inherit;}
+
+/* ---------- top nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(247,244,238,.86);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-inner{
+  max-width:1240px;margin:0 auto;padding:14px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.nav-brand{display:flex;align-items:baseline;gap:10px;}
+.nav-brand .mark{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.01em;}
+.nav-brand .sub{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap;}
+.nav-links a{
+  font-size:12px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-soft);text-decoration:none;padding-bottom:3px;
+  border-bottom:1px solid transparent;transition:color .2s,border-color .2s;
+}
+.nav-links a:hover{color:var(--indigo);}
+.nav-links a.active{color:var(--indigo);border-bottom-color:var(--amber);}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;}
+.hero-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,12,22,.55) 0%,rgba(8,12,22,.22) 34%,rgba(8,12,22,.72) 78%,rgba(8,12,22,.9) 100%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 32px 84px;width:100%;color:#F4F1EA;}
+.hero-eyebrow{
+  font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--amber-soft);margin-bottom:26px;
+}
+.hero-title{
+  font-family:var(--serif);font-weight:600;font-size:clamp(44px,7.2vw,100px);
+  line-height:.98;letter-spacing:-.025em;margin:0 0 26px;max-width:15ch;
+}
+.hero-title em{font-style:italic;color:var(--amber-soft);}
+.hero-lead{font-size:16.5px;line-height:1.6;color:rgba(244,241,234,.82);max-width:52ch;margin:0;}
+.hero-meta{
+  margin-top:44px;padding-top:22px;border-top:1px solid rgba(244,241,234,.26);
+  display:flex;flex-wrap:wrap;gap:14px 40px;font-size:12.5px;letter-spacing:.06em;
+  color:rgba(244,241,234,.7);
+}
+.hero-meta span{display:inline-block;}
+
+/* ---------- section shell ---------- */
+.section{max-width:1240px;margin:0 auto;padding:104px 32px 0;}
+.sec-head{display:grid;grid-template-columns:96px 1fr;gap:24px;align-items:start;margin-bottom:46px;}
+.sec-num{
+  font-family:var(--serif);font-size:46px;font-weight:300;color:var(--amber);
+  line-height:1;letter-spacing:-.02em;
+}
+.sec-title-wrap .kicker{
+  font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:10px;
+}
+.sec-title{
+  font-family:var(--serif);font-size:clamp(30px,4.2vw,46px);font-weight:600;
+  line-height:1.1;letter-spacing:-.02em;margin:0;
+}
+.sec-intro{font-size:15.5px;color:var(--ink-soft);max-width:60ch;margin:16px 0 0;}
+
+.label{
+  font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);
+  display:block;margin-bottom:12px;
+}
+
+/* ---------- essay ---------- */
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.chip{
+  font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);
+  border:1px solid rgba(34,53,92,.24);background:rgba(34,53,92,.045);
+  padding:5px 10px;border-radius:2px;
+}
+.doc{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;
+  padding:54px 60px;
+}
+.doc-head{
+  padding-bottom:24px;margin-bottom:36px;border-bottom:1px solid var(--rule);
+  font-size:12.5px;line-height:1.95;color:var(--ink-soft);letter-spacing:.05em;
+}
+.doc-head span{display:block;}
+.doc-title{
+  font-family:var(--serif);font-size:clamp(28px,3.4vw,38px);font-weight:600;
+  line-height:1.22;letter-spacing:-.015em;margin:0 0 6px;max-width:30ch;
+}
+.doc-sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 30px;}
+.doc p{
+  font-family:var(--serif);font-size:17px;line-height:1.86;margin:0 0 24px;max-width:72ch;
+}
+.doc p.lead{color:#1B1D22;}
+.works-cited{margin-top:44px;padding-top:28px;border-top:1px solid var(--rule);}
+.wc-entry{
+  font-family:var(--serif);font-size:15.5px;line-height:1.75;padding-left:32px;
+  text-indent:-32px;margin-bottom:16px;max-width:80ch;
+}
+.wc-entry a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(34,53,92,.35);}
+
+/* ---------- reflection ---------- */
+.reflection-grid{display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:start;}
+.reflection-body{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;padding:52px 56px;
+}
+.reflection-body .doc-head{
+  padding-bottom:22px;margin-bottom:34px;border-bottom:1px solid var(--rule);
+  font-size:12.5px;line-height:2;color:var(--ink-soft);letter-spacing:.04em;
+}
+.reflection-body .doc-head span{display:block;}
+.reflection-body h3{
+  font-family:var(--serif);font-size:22px;font-weight:600;margin:0 0 26px;color:var(--indigo-deep);
+}
+.reflection-body p{
+  font-family:var(--serif);font-size:17px;line-height:1.86;margin:0 0 22px;max-width:68ch;
+}
+.reflection-rail{position:sticky;top:96px;}
+.rail-card{border:1px solid var(--rule);border-radius:2px;padding:24px;background:var(--paper-2);margin-bottom:18px;}
+.rail-card .label{margin-bottom:8px;}
+.rail-card p{font-size:14px;line-height:1.65;color:var(--ink-soft);margin:0;}
+.rail-list{margin:0;padding-left:0;list-style:none;}
+.rail-list li{font-size:13.5px;color:var(--ink-soft);padding:9px 0;border-bottom:1px solid var(--rule);}
+.rail-list li:last-child{border-bottom:0;}
+.rail-list li b{color:var(--indigo-deep);font-weight:600;display:block;font-size:13px;}
+
+/* ---------- coursework ---------- */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.work-card{
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:2px;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.work-top{padding:26px 26px 0;}
+.work-date{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:14px;}
+.work-title{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.28;margin:0 0 16px;color:var(--indigo-deep);}
+.work-quote{
+  font-family:var(--serif);font-size:14.5px;line-height:1.72;color:var(--ink);
+  margin:0 0 18px;padding-left:16px;border-left:2px solid var(--amber-soft);
+}
+.work-foot{
+  margin-top:auto;padding:16px 26px 22px;border-top:1px solid var(--rule);
+  font-size:12.5px;color:var(--ink-soft);line-height:1.55;
+}
+.work-foot b{color:var(--amber);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:10.5px;}
+
+/* ---------- video ---------- */
+.video-frame{
+  background:#0D1421;border:1px solid var(--rule);border-radius:2px;overflow:hidden;
+  max-width:1080px;
+}
+.video-frame video{
+  display:block;width:100%;height:auto;max-height:72vh;background:#0D1421;
+}
+
+/* ---------- about + photos ---------- */
+.about{display:grid;grid-template-columns:300px 1fr;gap:56px;align-items:start;margin-bottom:52px;}
+.about-name{
+  font-family:var(--serif);font-size:34px;font-weight:600;line-height:1.1;
+  letter-spacing:-.02em;margin:0 0 10px;color:var(--indigo-deep);
+}
+.about-alias{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 18px;}
+.about-facts{border-top:1px solid var(--rule);padding-top:16px;font-size:13px;color:var(--ink-soft);line-height:1.9;}
+.about-facts span{display:block;}
+.about-text p{
+  font-family:var(--serif);font-size:17.5px;line-height:1.8;margin:0 0 20px;max-width:64ch;
+}
+.about-text p:first-child::first-letter{font-weight:600;}
+
+.phgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;}
+.photo{break-inside:avoid;margin:0;}
+.photo img{width:100%;object-fit:cover;border:1px solid var(--rule);transition:transform .6s cubic-bezier(.2,.7,.2,1);}
+.photo:hover img{transform:scale(1.015);}
+.p-h430 img{height:430px;}
+.p-h520 img{height:520px;}
+.p-7{grid-column:span 7;}
+.p-6{grid-column:span 6;}
+.p-5{grid-column:span 5;}
+.p-4{grid-column:span 4;}
+.photo figcaption{
+  font-size:11.5px;color:var(--muted);letter-spacing:.04em;line-height:1.6;
+  padding:9px 2px 0;display:block;
+}
+.photo figcaption b{color:var(--amber);font-weight:600;letter-spacing:.12em;margin-right:8px;}
+.photos-note{
+  font-size:13px;color:var(--muted);line-height:1.7;max-width:70ch;margin-top:26px;
+}
+
+/* ---------- footer ---------- */
+.footer{margin-top:120px;border-top:1px solid var(--rule);background:var(--indigo-deep);color:rgba(244,241,234,.78);}
+.footer-inner{max-width:1240px;margin:0 auto;padding:64px 32px 54px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;}
+.footer h4{font-family:var(--serif);font-size:26px;font-weight:600;color:#F4F1EA;margin:0 0 12px;line-height:1.2;}
+.footer p{margin:0;font-size:13.5px;line-height:1.7;max-width:46ch;color:rgba(244,241,234,.66);}
+.footer-meta{display:flex;flex-direction:column;gap:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,241,234,.5);}
+.footer-bottom{border-top:1px solid rgba(244,241,234,.16);padding:18px 32px;max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;font-size:11.5px;letter-spacing:.08em;color:rgba(244,241,234,.44);}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+
+/* ---------- progress ---------- */
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--amber);z-index:60;width:0;}
+
+@media (max-width:1000px){
+  .sec-head{grid-template-columns:64px 1fr;}
+  .reflection-grid{grid-template-columns:1fr;}
+  .reflection-rail{position:static;}
+  .about{grid-template-columns:1fr;gap:26px;}
+  .work-grid{grid-template-columns:1fr;}
+  .phgrid{grid-template-columns:repeat(6,1fr);}
+  .p-7,.p-6,.p-5,.p-4{grid-column:span 6;}
+}
+@media (max-width:760px){
+  .nav-inner{padding:12px 20px;flex-direction:column;align-items:flex-start;gap:10px;}
+  .nav-links{gap:14px;}
+  .nav-links a{font-size:10.5px;}
+  .hero-inner{padding:0 20px 60px;}
+  .section{padding:72px 20px 0;}
+  .sec-head{grid-template-columns:1fr;gap:14px;}
+  .doc,.reflection-body{padding:28px 22px;}
+  .doc p,.reflection-body p,.about-text p{font-size:16px;}
+  .phgrid{grid-template-columns:1fr;}
+  .p-h430 img,.p-h520 img{height:300px;}
+  .footer-inner{grid-template-columns:1fr;padding:48px 20px;}
+  .footer-bottom{padding:16px 20px;flex-direction:column;}
+}
+
+/* ================= DARK GREEN THEME : glass + ambient fx ================= */
+body{background:#07130E;color:var(--ink);}
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:#050E0A;}
+::-webkit-scrollbar-thumb{background:#123126;border-radius:8px;}
+
+/* --- background stack, all of it very faint --- */
+.bg{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(120% 85% at 50% -8%,#0C2219 0%,#081710 52%,#050C09 100%);
+}
+.bg .layer{position:absolute;inset:0;}
+
+/* 1 aurora */
+.aurora{opacity:.62;filter:blur(28px);contain:paint;}
+.blob{position:absolute;border-radius:50%;will-change:transform,opacity;}
+.blob.g{width:62vw;height:62vw;left:-14vw;top:-10vw;background:radial-gradient(circle,rgba(26,214,146,.62) 0%,rgba(26,214,146,0) 68%);animation:blobA 28s ease-in-out infinite;}
+.blob.b{width:54vw;height:54vw;right:-12vw;top:6vh;background:radial-gradient(circle,rgba(44,130,235,.46) 0%,rgba(44,130,235,0) 68%);animation:blobB 33s ease-in-out infinite;}
+.blob.c{width:58vw;height:58vw;left:16vw;bottom:-20vw;background:radial-gradient(circle,rgba(30,214,196,.42) 0%,rgba(30,214,196,0) 68%);animation:blobC 25s ease-in-out infinite;}
+@keyframes blobA{0%{transform:translate3d(0,0,0) scale(1);}50%{transform:translate3d(6vw,5vh,0) scale(1.18);}100%{transform:translate3d(0,0,0) scale(1);}}
+@keyframes blobB{0%{transform:translate3d(0,0,0) scale(1.05);}50%{transform:translate3d(-7vw,8vh,0) scale(.9);}100%{transform:translate3d(0,0,0) scale(1.05);}}
+@keyframes blobC{0%{transform:translate3d(0,0,0) scale(.95);}50%{transform:translate3d(-5vw,-6vh,0) scale(1.22);}100%{transform:translate3d(0,0,0) scale(.95);}}
+
+/* 4 grid floor */
+.floor{
+  position:absolute;left:0;bottom:-2%;width:100%;height:150%;
+  transform:perspective(1000px) rotateX(70deg);transform-origin:center bottom;
+  opacity:.42;
+  background-image:
+    linear-gradient(to right,rgba(74,224,168,.34) 1px,transparent 1px),
+    linear-gradient(to top,rgba(74,224,168,.34) 1px,transparent 1px);
+  background-size:112px 112px;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.28) 52%,transparent 92%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,.28) 52%,transparent 92%);
+  animation:floorflow 15s linear infinite;
+}
+@keyframes floorflow{from{background-position:0 0,0 0;}to{background-position:0 0,0 112px;}}
+
+/* 2 particle net */
+#net{position:absolute;inset:0;width:100%;height:100%;}
+
+/* 3 cursor glow */
+.cursor-glow{
+  position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;
+  border-radius:50%;opacity:0;transition:opacity .6s ease;will-change:transform;
+  background:radial-gradient(circle,rgba(80,235,180,.13) 0%,rgba(80,235,180,.05) 40%,rgba(80,235,180,0) 68%);
+}
+
+/* 5 scan band */
+.scanband{
+  position:absolute;left:0;right:0;top:-260px;height:260px;
+  background:linear-gradient(180deg,rgba(90,235,180,0) 0%,rgba(90,235,180,.04) 42%,rgba(150,255,215,.09) 50%,rgba(90,235,180,.04) 58%,rgba(90,235,180,0) 100%);
+  animation:scanmove 9s linear infinite;
+}
+@keyframes scanmove{0%{transform:translateY(0);}100%{transform:translateY(calc(100vh + 260px));}}
+
+/* 6 grain */
+.grain{
+  opacity:.05;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.65'/></svg>");
+  background-size:220px 220px;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .blob,.floor,.scanband{animation:none;}
+}
+
+/* --- surfaces --- */
+.nav{background:rgba(6,18,13,.76);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);}
+.hero-img{filter:saturate(.9) brightness(.84);}
+.hero-veil{background:linear-gradient(180deg,rgba(5,20,14,.62) 0%,rgba(6,24,17,.28) 32%,rgba(5,18,13,.78) 76%,#07130E 100%);}
+.hero-inner{color:#EAF2EC;}
+.hero-title{max-width:24ch;}
+.hero-title em{
+  display:block;font-size:.56em;line-height:1.06;margin-top:12px;
+  letter-spacing:-.012em;font-weight:400;
+}
+.hero-lead{color:rgba(234,242,236,.78);}
+.hero-meta{color:rgba(234,242,236,.62);border-top-color:rgba(140,235,190,.22);}
+
+.chip{color:#8DF0C6;border:1px solid rgba(95,227,174,.26);background:rgba(60,200,150,.06);}
+
+.doc,.reflection-body,.rail-card,.work-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,rgba(17,46,35,.60) 0%,rgba(10,30,22,.72) 100%);
+  border:1px solid var(--glass-line);
+  border-radius:8px;
+  backdrop-filter:blur(12px) saturate(125%);
+  -webkit-backdrop-filter:blur(12px) saturate(125%);
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.8),inset 0 1px 0 rgba(180,255,225,.06);
+}
+.doc::after,.reflection-body::after,.rail-card::after,.work-card::after{
+  content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(230px circle at var(--mx,50%) var(--my,0%),rgba(115,255,208,.55) 0%,rgba(115,255,208,0) 62%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;
+  opacity:0;transition:opacity .45s ease;
+}
+.doc:hover::after,.reflection-body:hover::after,.rail-card:hover::after,.work-card:hover::after{opacity:1;}
+
+.doc p.lead{color:#F1F8F3;}
+.wc-entry a{color:#7FEBC0;border-bottom-color:rgba(95,227,174,.4);}
+.work-quote{border-left-color:rgba(120,240,190,.35);}
+.work-foot{border-top-color:var(--rule);}
+
+.video-frame{background:#04100B;border:1px solid var(--rule);border-radius:8px;}
+.video-frame video{background:#04100B;}
+
+.photo img{border:1px solid rgba(120,225,180,.16);border-radius:6px;}
+.photo img:hover{box-shadow:0 20px 50px -30px rgba(0,0,0,.9);}
+
+.footer{background:linear-gradient(180deg,rgba(7,22,15,.92) 0%,#040C09 100%);border-top:1px solid var(--rule);}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="layer aurora">
+    <div class="blob g"></div>
+    <div class="blob b"></div>
+    <div class="blob c"></div>
+  </div>
+  <div class="floor"></div>
+  <canvas id="net"></canvas>
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="scanband"></div>
+  <div class="layer grain"></div>
+</div>
+
+<div class="progress" id="progress"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <span class="mark">ChuanYang Chen</span>
+      <span class="sub">EAP II · Portfolio</span>
+    </div>
+    <div class="nav-links">
+      <a href="#top">Top</a>
+      <a href="#essay">01 Essay</a>
+      <a href="#reflection">02 Reflection</a>
+      <a href="#coursework">03 Coursework</a>
+      <a href="#video">04 Video</a>
+      <a href="#photos">05 Photos</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <img class="hero-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Et4zbsIbCogisrxu99GcQ0QznOe" alt="Campus path at sunset in autumn">
+  <div class="hero-veil"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">EAP II: Academic Writing in the United States · Fall 2026</div>
+    <h1 class="hero-title">ChuanYang Chen<em>EAP 2 Summary Website</em></h1>
+    <p class="hero-lead">A semester of reading and writing, collected in one place: one revised essay, one reflection, three pieces of coursework, a video, and seven photographs from home.</p>
+    <div class="hero-meta">
+      <span>ChuanYang Chen (Terry)</span>
+      <span>Professor Qisi Zhang</span>
+      <span>Project #4 · Final Digital Presentation</span>
+      <span>December 2026</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 01 ESSAY ================= -->
+<section class="section" id="essay">
+  <div class="sec-head reveal">
+    <div class="sec-num">01</div>
+    <div class="sec-title-wrap">
+      <div class="kicker">Revised Writing Project · Project #2, Final Draft</div>
+      <h2 class="sec-title">Balance Solitude and Connection</h2>
+      <p class="sec-intro">The revised analysis and synthesis essay, in full. Two writers, one argument, and the Works Cited page in MLA 9.</p>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="chip-row">
+      <span class="chip">Project #2 · FD2</span>
+      <span class="chip">Analysis &amp; Synthesis</span>
+      <span class="chip">MLA 9</span>
+      <span class="chip">Thompson + Duhigg</span>
+    </div>
+
+    <article class="doc">
+      <div class="doc-head">
+        <span>ChuanYang Chen</span>
+        <span>EAP II</span>
+        <span>Professor: Qisi Zhang</span>
+        <span>PROJECT #2 Analytical Essay – FD2</span>
+        <span>December 5, 2026</span>
+      </div>
+
+      <h3 class="doc-title">Balance Solitude and Connection in a Changing Social Landscape</h3>
+      <p class="doc-sub">Analytical Essay</p>
+
+      <p class="lead">Balance solitude and connection in a changing social landscape Solitude is neither completely good nor bad. While choosing alone time can help people recover mentally, too much time away from others slowly weakens the social bonds that hold communities together. Modern technology makes it easier than ever to stay separated from one another: people watch movies online, order food with one click, and handle many daily tasks without meeting anyone face to face. These convenient digital tools cut down our chances for in-person interactions. This trend raises an important question: how does solitude shape our communities? In Derek Thompson’s article “The Anti-Social Century”, he explains the difference between healthy solitude and harmful loneliness. Charles Duhigg, in “From Civil Rights to Megachurches”, argues that communities and social movements depend on strong ties and weak ties. Together, Thompson’s idea that healthy solitude is different from harmful loneliness and Duhigg’s idea of strong and weak social ties show that being alone is not bad for communities on its own. It only becomes a problem when easy digital tools make people keep staying alone instead of having those small, regular face-to-face conversations.</p>
+
+      <p>Solitude and loneliness are not the same, and choosing to spend time alone can be healthy for individuals. Many people automatically assume being alone equals feeling sad and lonely, but Thompson disagrees. He states, “But solitude and loneliness are not one and the same. ‘It is actually a very healthy emotional response to feel some loneliness,’ the NYU sociologist Eric Klinenberg told me” (Thompson 3). The key words here are solitude, loneliness, and healthy emotional response. Loneliness is that bad, empty feeling when you have no one to turn to, no one to talk to. However, solitude is when you choose to stay by yourself. Klinenberg even says small feelings of loneliness act like a gentle reminder for us to go out and meet others. This idea connects closely to Duhigg’s argument: communities grow through social connections, and healthy solitude can prepare people to join those small interactions that form weak ties. I really understand this idea, because I love my quiet alone time too. When schoolwork or other things build up my stress, I would like to go out for walks by myself, especially in this weather now in autumn. The weather turns cool, trees look beautiful, and I put on my favorite music while I take photos. In those moments, I do not feel lonely at all. I feel calm and free. All my worry fades away, and I regain my energy. This idea connects closely to Duhigg’s argument: communities grow through social connections, and healthy solitude can prepare people to take part in the small interactions that form weak ties. This is exactly the healthy solitude Thompson describes. This kind of rest gives people the energy to keep up with casual social talks that build Duhigg’s weak ties. I am not avoiding people out of fear. I simply need quiet time to reset my mood. For me and many others, solitude helps us relax and keeps our emotions steady.</p>
+
+      <p>Even though this kind of alone time helps individuals feel refreshed, excessive solitude damages community connections, especially weak ties. Strong ties with family will not disappear easily, but frequent isolation can still make those close relationships less warm. Duhigg says every successful group movement and close community needs both kinds of connections. Strong ties are the close bonds you share with family and best friends; they push you to act. Weak ties are those casual connections with neighbors, classmates or people you sometimes meet; they help spread news and ideas to more people. Duhigg uses Rosa Parks as an example and writes, “Parks’s friends, in contrast, spanned Montgomery’s social and economic hierarchies. She had what sociologists call ‘strong ties’—firsthand relationships—with dozens of groups throughout Montgomery that didn’t usually come into contact with one another” (Duhigg 87). Key words like “strong ties” and “firsthand relationships” tell us why her arrest started such a big movement. She had close friends from many different groups, so lots of people were ready to join. Without these strong ties, no one would act. Without weak ties, the message could not spread far. Thompson’s writing helps us see the risk here: when people keep choosing isolation instead of balanced solitude, they lose the chance to have those small conversations that feed both weak and strong ties. The same technology that makes our life easy also makes it easy to skip small face-to-face talks. That small talk is exactly how weak ties grow. When we keep choosing to stay home, order food online and entertain ourselves alone, we slowly lose those small casual chats and deep close meetings. Little by little, both weak ties and strong ties fade. In this way, solitude corrodes the basic connections that make a community work.</p>
+
+      <p>In short, solitude carries two sides for people living in today’s digital world. Taking intentional time away from others can help people release stress and recharge. This matches Thompson’s view of healthy solitude, and this restored energy lets us nurture the strong and weak ties Duhigg says communities need. My autumn walks are one small example of this kind of rest. Still, we cannot ignore that staying isolated too often wears down the casual and close relationships that keep communities alive. When people choose constant isolation instead of balanced solitude, they fail to protect the social bonds both writers see as necessary for a healthy community. Technology will keep giving us simple ways to stay inside our own bubble. The wisest choice is to find a middle ground. We can enjoy peaceful moments restoring ourselves, but we also need to keep showing up for small conversations and interactions, so our social ties do not fade away.</p>
+
+      <div class="works-cited">
+        <span class="label">Works Cited</span>
+        <div class="wc-entry">Duhigg, Charles. “From Civil Rights to Megachurches.” <i>Smarter Faster Better: The Secrets of Being Productive in Life and Business</i>, Random House, 2016, pp. 83–96.</div>
+        <div class="wc-entry">Thompson, Derek. “The Anti-Social Century.” <i>The Atlantic</i>, 2025, <a href="https://www.cs.umd.edu/~gasarch/BOOKCLUB/antisocial.pdf" target="_blank" rel="noopener">www.cs.umd.edu/~gasarch/BOOKCLUB/antisocial.pdf</a>.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 02 REFLECTION ================= -->
+<section class="section" id="reflection">
+  <div class="sec-head reveal">
+    <div class="sec-num">02</div>
+    <div class="sec-title-wrap">
+      <div class="kicker">Final Reflection · submitted as written</div>
+      <h2 class="sec-title">What this semester actually changed</h2>
+      <p class="sec-intro">One page, honestly written, no polishing. It is the part of the portfolio where I say which skills got better, which ones did not, and what I would do differently.</p>
+    </div>
+  </div>
+
+  <div class="reflection-grid reveal">
+    <article class="reflection-body">
+      <div class="doc-head">
+        <span>ChuanYang Chen</span>
+        <span>EAP II</span>
+        <span>Professor: Zhang</span>
+        <span>PROJECT #4 ~ REFLECTION</span>
+        <span>December 6, 2026</span>
+      </div>
+      <h3>Final Reflection</h3>
+
+      <p>In this class I learned a lot about the structure and writing process. Before EAP II, I never really thought about prewriting or drafting. I thought these steps were unnecessary. I just sat down and wrote whatever came to my head. Now I know how important writing process impact the essay and thought the classes I also know the whole steps clearly: prewriting, drafting, revision, editing. I also picked up all the basic rules for writing we talked about all semester.</p>
+
+      <p>I think the essay structure is the part that improved the most. In the past I wrote from my feelings and never planned the order. After this class I finally understand how an introduction should work: a hook, some background, a short summary of the texts, then the thesis. Body paragraphs need a topic sentence, some quoted evidence, real analysis and a link back to the thesis. The conclusion should restate the idea. Knowing this makes my essays feel much easier to control.</p>
+
+      <p>But I still have weak points. The thesis statement is the one I cannot do well yet. It should be interpretive, independent and complex, and I often end up with a sentence that is only describing the topic. Sometimes I also lose the point I want to argue, because I have too many ideas in my head at once. Besides that, when I write a body paragraph, I get too focused on my own opinion and forget to bring in the other writer's words. That is a requirement problem, not just a style problem. And in the conclusion, I often forget to go back to my main idea. I think all of this happens because I write fast and check later.</p>
+
+      <p>As a reader, I learned how to pull useful ideas out of someone else's article and use them for my own argument. As a writer, honestly, I like writing my own stuff more than quoting other people. My process is a bit messy. When I see a prompt and some shape appears in my mind, I start drafting right away, no outline. I write a short first draft that has all my thoughts in it. Then I go back and fix it, paragraph by paragraph, sometimes five or six times, until the awkward parts and the off-topic parts are gone. My favorite stage is drafting, because at that point I can write anything I want and nobody is grading it yet no concern. The stage I like least is revision. It is slow and I must be careful with every word, and I get impatient.</p>
+
+      <p>The project I enjoyed most was the Narrative Writing Project. I have had a lot of small experiences in my life, moving to the US by myself, traveling around, watching races, taking photos, and that project let me use them. The hardest one was the Research Writing Project. It needed a lot of searching and the topic was not something I cared about, so my motivation was low. What I did was break it into small steps: one source at a time, notes in a document, then build the outline from the notes. It worked, but I did not enjoy it.</p>
+
+      <p>For multimodal texts, I liked the article type best. I can read it at my own speed and mark the quotes I want. I liked video the least, because I have to watch it again and again to catch the points, and I cannot quote it easily.</p>
+
+      <p>Something that surprised me: I thought good writing was mostly about having interesting ideas. It is actually about structure and evidence. Reading and writing well matters because it lets you explain an argument so other people can follow it. My Chinese reading skills helped me here too. I usually figure out the logic of a text in Chinese first, then move that logic into English. I do not have a declared major right now, but I am leaning toward finance or economics. This class will still help a lot if I go that way. Later, I will need to read reports and write analysis, and I will need the same skills: choosing evidence, analyzing it, keeping the argument balanced.</p>
+
+      <p>Next writing class, I want to review the structure notes from EAP II first. Professor Zhang said research writing will come up a lot in college writing, so I might to practice finding sources from like newspapers and official websites in advance. If I took this class again, I think I would keep my attendance. Up to now, I haven't missed any class I think and was late maybe once. But I would speak more in class, because I think that might improve my skill in understanding the class information. I would also read the prompts more carefully, because I misunderstood assignments a few times and lost points for it, but I also think it might because I didn't know the word very well, so also improve my vocabulary words maybe. And in regarding the schedule I would start earlier instead of finishing on the due date, so there is time to fix problems. Same with asking the professor questions. If I had asked earlier, some essays would have gone better. In the part of group working, I think my teammates were great, so I might not change in this part.</p>
+
+      <p>For a new EAP II student, my advice is simple. Take notes in class, they really do come back later. Do not read the readings like a story, look for quotes you can actually use. And do not wait until the last day. This class is not just about writing essays to get grades. It also teaches you how to think and support your opinions properly. Even if it feels tough sometimes, all these small practices will help you a lot in future college work and writing.</p>
+    </article>
+
+    <aside class="reflection-rail">
+      <div class="rail-card">
+        <span class="label">Progress, in one line</span>
+        <p>Essay structure went from “whatever comes out” to a shape I can choose on purpose.</p>
+      </div>
+      <div class="rail-card">
+        <span class="label">Still weak</span>
+        <ul class="rail-list">
+          <li><b>Thesis statements</b>Interpretive, independent, complex — I can explain the rule, but I still write topic sentences instead.</li>
+          <li><b>Integrating sources</b>I get pulled into my own opinion and drop the other writer.</li>
+          <li><b>Conclusions</b>I forget to return to the thesis.</li>
+        </ul>
+      </div>
+      <div class="rail-card">
+        <span class="label">Favorite stage</span>
+        <p>Drafting. Nobody is grading it yet.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= 03 COURSEWORK ================= -->
+<section class="section" id="coursework">
+  <div class="sec-head reveal">
+    <div class="sec-num">03</div>
+    <div class="sec-title-wrap">
+      <div class="kicker">Selected Coursework · unrevised</div>
+      <h2 class="sec-title">Three small pieces, kept as they were</h2>
+      <p class="sec-intro">Weekly work, not the big projects: a discussion post, a citation drill, and a reading note. I picked these three because they show the ordinary work the essays were built on.</p>
+    </div>
+  </div>
+
+  <div class="work-grid reveal">
+    <article class="work-card">
+      <div class="work-top">
+        <span class="work-date">Discussion board · October 19, 2026</span>
+        <h3 class="work-title">The three stages of a thesis</h3>
+        <p class="work-quote">“Three stages of the introduction paragraph are independent, interpretive, and complex. The introduction itself needs a hook, background, a summary of the two texts, then the thesis statement.”</p>
+      </div>
+      <div class="work-foot"><b>Feedback</b><br>My answer to the in-class discussion on thesis statements and introduction structure.</div>
+    </article>
+
+    <article class="work-card">
+      <div class="work-top">
+        <span class="work-date">Citation drill · December 6, 2026</span>
+        <h3 class="work-title">Works Cited, from rough to MLA 9</h3>
+        <p class="work-quote">Before: “Duhigg, Charles. From Civil Rights to Megachurches, 2016.”<br><br>After: “Duhigg, Charles. ‘From Civil Rights to Megachurches.’ <i>Smarter Faster Better</i>, Random House, 2016, pp. 83–96.”</p>
+      </div>
+      <div class="work-foot"><b>What changed</b><br>Quotation marks around the chapter title, the book title in italics, the publisher and page range added, and the period moved inside the quotation marks.</div>
+    </article>
+
+    <article class="work-card">
+      <div class="work-top">
+        <span class="work-date">Reading note · December 2026</span>
+        <h3 class="work-title">“The Anti-Social Century” — four lines</h3>
+        <p class="work-quote">Thompson says America is getting quieter: time alone has been rising for decades, not just since the pandemic. Solitude is chosen, loneliness is painful, and too much of the first slowly eats the second. What disappears is the middle layer — neighbors, familiar strangers, small talk. His answer is not to reject technology, but to keep only the tools that do not make staying inside easier.</p>
+      </div>
+      <div class="work-foot"><b>Why this one</b><br>These four lines became the spine of the Project #2 essay in section 01.</div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 04 VIDEO ================= -->
+<section class="section" id="video">
+  <div class="sec-head reveal">
+    <div class="sec-num">04</div>
+    <div class="sec-title-wrap">
+      <div class="kicker">New Self-Intro Video · December 2026</div>
+      <h2 class="sec-title">Self-Intro Video</h2>
+    </div>
+  </div>
+
+  <div class="video-frame reveal">
+    <video controls playsinline preload="metadata" poster="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LlD0bQhEsoEh2Tx4jnncj01snsb" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Vh2xbVX4CoxEc7xNHZmcmLoOnaf">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</section>
+
+<!-- ================= 05 ABOUT + PHOTOS ================= -->
+<section class="section" id="photos">
+  <div class="sec-head reveal">
+    <div class="sec-num">05</div>
+    <div class="sec-title-wrap">
+      <div class="kicker">About · Photographs from home</div>
+      <h2 class="sec-title">Terry, and the places I have been</h2>
+      <p class="sec-intro">The theme of this course is solitude and connection. Most of these photographs were taken alone, on trips, with a camera and nobody waiting for me — which is the kind of solitude the essay argues for.</p>
+    </div>
+  </div>
+
+  <div class="about reveal">
+    <div>
+      <h3 class="about-name">ChuanYang Chen</h3>
+      <p class="about-alias">Terry</p>
+      <div class="about-facts">
+        <span>Rutgers University</span>
+        <span>Freshman · undecided major</span>
+        <span>Exploring: economics, finance</span>
+        <span>Travel · photography</span>
+      </div>
+    </div>
+    <div class="about-text">
+      <p>My name is ChuanYang Chen, you can also call me Terry Chen. I'm a freshman at Rutgers University. I haven't decided my major yet and I'm still exploring different academic fields to figure out what I'd like to focus on in the future.</p>
+      <p>In my spare time, I love travelling and taking photos. I have visited many cities across China and taken plenty of pictures to record wonderful moments during my trips. I'm excited about college life and looking forward to meeting new people, learning new knowledge, and trying out various opportunities on campus.</p>
+    </div>
+  </div>
+
+  <div class="phgrid reveal">
+    <figure class="photo p-7 p-h430">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/B1G0brAAhoneQkxyA3lcBsRDnXd" alt="Standing at a canyon overlook">
+      <figcaption><b>01</b>Taihang canyon, the day I hiked to the edge.</figcaption>
+    </figure>
+    <figure class="photo p-5 p-h430">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KDOfbZi5do2YQ6xjf90c55cbnid" alt="Lotus pond at sunset with a lake pavilion">
+      <figcaption><b>05</b>Lotus pond at sunset. Two minutes of color, then gone.</figcaption>
+    </figure>
+    <figure class="photo p-4 p-h520">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fp5Rbc8DKolkxZxVTDScGI6Yn9L" alt="Standing in an art gallery with framed works on the wall">
+      <figcaption><b>03</b>An afternoon alone in a gallery, which is my favorite kind of afternoon.</figcaption>
+    </figure>
+    <figure class="photo p-4 p-h520">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SZwOb4QqmotVr3xjUP6clcx9n5d" alt="A pagoda lit up at dusk">
+      <figcaption><b>04</b>Dusk, and the lights come on one floor at a time.</figcaption>
+    </figure>
+    <figure class="photo p-4 p-h520">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/G4hdbGtdToZTRDxhCxQcso6Tnyd" alt="Dramatic sunset clouds over a lake">
+      <figcaption><b>06</b>The sky did all the work that evening.</figcaption>
+    </figure>
+    <figure class="photo p-5 p-h430">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LzSkbk69foaANoxtAfRcd4synYb" alt="Eaves of a traditional Chinese tower against a blue sky">
+      <figcaption><b>02</b>Eaves, blue hour. I waited for the sky to go flat.</figcaption>
+    </figure>
+    <figure class="photo p-7 p-h430">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QLEUbhHUzoIi9nxTvqUcO7pInne" alt="Green-tiled pavilion roof above a lake">
+      <figcaption><b>07</b>Green tiles over a wide river. Shot from the floor above.</figcaption>
+    </figure>
+  </div>
+
+  <p class="photos-note">All seven photographs on this page are mine, taken on trips across China between 2024 and 2026. They are not stock images: this is what I do with my free time, and it is the same habit the essay describes — walking out alone, paying attention, coming back with something to show.</p>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <h4>ChuanYang Chen</h4>
+      <p>EAP II: Academic Writing in the United States · Professor Qisi Zhang · Fall 2026. This site is meant to keep growing: the next essays go in the same sections.</p>
+    </div>
+    <div class="footer-meta">
+      <span>01 Revised Essay</span>
+      <span>02 Final Reflection</span>
+      <span>03 Selected Coursework</span>
+      <span>04 Self-Intro Video</span>
+      <span>05 About &amp; Photographs</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>Project #4 · Final Digital Presentation</span>
+    <span>Single-page HTML</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if(reduce || !('IntersectionObserver' in window)){
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{rootMargin:'0px 0px -12% 0px',threshold:0.08});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  var sections = ['essay','reflection','coursework','video','photos'];
+  var links = {};
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    var h = a.getAttribute('href').replace('#','');
+    links[h] = a;
+  });
+  var bar = document.getElementById('progress');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100) + '%';
+
+    var current = 'top';
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= 140) current = id;
+    });
+    Object.keys(links).forEach(function(k){
+      links[k].classList.toggle('active', k === current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var glow = document.getElementById('cursorGlow');
+  var canvas = document.getElementById('net');
+  var ctx = canvas ? canvas.getContext('2d') : null;
+  var W=0,H=0,DPR=1,pts=[];
+  var mouse={x:-9999,y:-9999};
+  var tx=mouse.x,ty=mouse.y,gx=-9999,gy=-9999,glowOn=false;
+
+  function lerp(a,b,t){return a+(b-a)*t;}
+
+  window.addEventListener('pointermove',function(e){
+    tx=e.clientX; ty=e.clientY; mouse.x=tx; mouse.y=ty;
+    if(glow && fine && !glowOn){ gx=tx; gy=ty; glowOn=true; glow.style.opacity='1'; }
+  },{passive:true});
+  document.addEventListener('pointerleave',function(){ if(glow) glow.style.opacity='0'; });
+
+  if(ctx){
+    var LINK=140;
+    function resize(){
+      W=window.innerWidth; H=window.innerHeight;
+      DPR=Math.min(window.devicePixelRatio||1,2);
+      canvas.width=Math.floor(W*DPR); canvas.height=Math.floor(H*DPR);
+      canvas.style.width=W+'px'; canvas.style.height=H+'px';
+      ctx.setTransform(DPR,0,0,DPR,0,0);
+      var count=Math.max(16,Math.min(fine?62:30,Math.round(W*H/28000)));
+      pts=[];
+      for(var i=0;i<count;i++){
+        pts.push({
+          x:Math.random()*W, y:Math.random()*H,
+          vx:(Math.random()-.5)*.18, vy:(Math.random()-.5)*.18,
+          r:Math.random()*1.5+.7, ph:Math.random()*Math.PI*2
+        });
+      }
+    }
+    window.addEventListener('resize',resize);
+    resize();
+
+    var start=performance.now();
+    function frame(now){
+      var t=(now-start)/1000;
+      if(glow && glowOn){ gx=lerp(gx,tx,.16); gy=lerp(gy,ty,.16); glow.style.transform='translate3d('+gx.toFixed(1)+'px,'+gy.toFixed(1)+'px,0)'; }
+
+      if(!reduce){
+        ctx.clearRect(0,0,W,H);
+        var i,j,p,a,b,dx,dy,d,al;
+        for(i=0;i<pts.length;i++){
+          p=pts[i];
+          p.x+=p.vx; p.y+=p.vy;
+          if(mouse.x>-9999){
+            dx=mouse.x-p.x; dy=mouse.y-p.y; d=Math.sqrt(dx*dx+dy*dy);
+            if(d<180 && d>0.1){ p.x+=dx*0.0022; p.y+=dy*0.0022; }
+          }
+          if(p.x<-30) p.x=W+30;
+          if(p.x>W+30) p.x=-30;
+          if(p.y<-30) p.y=H+30;
+          if(p.y>H+30) p.y=-30;
+        }
+        ctx.lineWidth=.7;
+        for(i=0;i<pts.length;i++){
+          a=pts[i];
+          for(j=i+1;j<pts.length;j++){
+            b=pts[j];
+            dx=a.x-b.x; dy=a.y-b.y; d=Math.sqrt(dx*dx+dy*dy);
+            if(d<LINK){
+              al=(1-d/LINK)*0.27;
+              ctx.strokeStyle='rgba(95,232,178,'+al.toFixed(3)+')';
+              ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+            }
+          }
+          if(mouse.x>-9999){
+            dx=a.x-mouse.x; dy=a.y-mouse.y; d=Math.sqrt(dx*dx+dy*dy);
+            if(d<170){
+              al=(1-d/170)*0.34;
+              ctx.strokeStyle='rgba(140,255,205,'+al.toFixed(3)+')';
+              ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke();
+            }
+          }
+        }
+        for(i=0;i<pts.length;i++){
+          p=pts[i];
+          var tw=.5+.5*Math.sin(t*1.15+p.ph);
+          ctx.fillStyle='rgba(126,246,196,'+(0.26+0.4*tw).toFixed(3)+')';
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  document.querySelectorAll('.doc,.reflection-body,.rail-card,.work-card').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',(e.clientX-r.left)+'px');
+      card.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+    card.addEventListener('pointerleave',function(){
+      card.style.setProperty('--mx','50%');
+      card.style.setProperty('--my','0%');
+    });
+  });
+})();
+</script>
+</body>
+</html>
